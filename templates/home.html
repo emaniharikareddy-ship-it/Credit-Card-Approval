@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Total Predictions</h6>
+                <h2>{{ stats.total_predictions }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Approval Rate</h6>
+                <h2>{{ stats.approval_rate }}%</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Rejection Rate</h6>
+                <h2>{{ stats.rejection_rate }}%</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h6>Model Accuracy</h6>
+                <h2>{{ stats.model_accuracy }}%</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5>Decision Engine</h5>
+            </div>
+
+            <div class="card-body text-center">
+
+                <h4>{{ stats.model_name }}</h4>
+
+                <p>
+                    Machine Learning model used for credit card approval prediction.
+                </p>
+
+                <a href="{{ url_for('predict') }}" class="btn btn-primary">
+                    New Prediction
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header">
+                <h5>Recent Predictions</h5>
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+                            <th>Applicant ID</th>
+                            <th>Date</th>
+                            <th>Decision</th>
+                            <th>Risk</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% if stats.recent_predictions %}
+
+                        {% for pred, app in stats.recent_predictions %}
+
+                        <tr>
+
+                            <td>{{ app.ApplicantID }}</td>
+
+                            <td>
+                                {{ pred.PredictionDate.strftime('%Y-%m-%d %H:%M') }}
+                            </td>
+
+                            <td>
+
+                                {% if pred.ApprovalResult == "Approved" %}
+
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>{{ pred.RiskCategory }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="4" class="text-center">
+                                No predictions found.
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
